@@ -12,9 +12,10 @@ client.once('ready', async () => {
     const guild = await client.guilds.fetch(process.env.GUILD_ID);
     const channel = await guild.channels.fetch(process.env.VOICE_CHANNEL_ID);
 
-    if (!channel || !channel.isVoiceBased()) {
-      console.log('Voice channel not found');
-      return;
+    if if (!channel || ![2, 13].includes(channel.type)) {
+  console.log('Voice channel not found');
+  return;
+    }
     }
 
     joinVoiceChannel({
