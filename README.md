@@ -11,8 +11,19 @@ client.once('ready', async () => {
   try {
     const guild = await client.guilds.fetch(process.env.GUILD_ID);
     const channel = await guild.channels.fetch(process.env.VOICE_CHANNEL_ID);
+    
+  console.log('Voice channel not found');
+  return;
+}
 
-    if (!channel || !channel.isVoiceBased()) {
+joinVoiceChannel({
+  channelId: channel.id,
+  guildId: guild.id,
+  adapterCreator: guild.voiceAdapterCreator,
+  selfDeaf: true
+});
+
+console.log('Bot joined the voice channel');
       console.log('Voice channel not found');
       return;
     }
